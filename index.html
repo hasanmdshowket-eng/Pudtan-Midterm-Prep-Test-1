@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge KET / PET English Proficiency Examination</title>
+<style>
+  :root{
+    --navy:#1a2a4a; --navy-deep:#0f1d36; --burgundy:#7a1f2b; --burgundy-soft:#9c3340;
+    --gold:#b08d3c; --parchment:#fbf7ef; --paper:#ffffff; --ink:#1b1b1b;
+    --rule:#cdbfa6; --soft:#f3ede0; --green:#2e6b3e; --red:#8a1f24; --amber:#b8860b;
+    --line:#d8cdb5;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Times New Roman",Times,serif;
+    color:var(--ink);
+    background:
+      radial-gradient(ellipse at top, #f7f2e8 0%, #ece3cf 100%);
+    line-height:1.6;
+    font-size:18px;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px 80px;}
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    margin-top:26px;
+    border:3px double var(--navy);
+    background:var(--paper);
+    padding:0;
+  }
+  .crest-bar{
+    background:linear-gradient(90deg,var(--navy-deep),var(--navy) 55%,var(--burgundy));
+    color:#f4ead2;
+    text-align:center;
+    padding:12px 10px 10px;
+    letter-spacing:3px;
+    font-size:13px;
+    text-transform:uppercase;
+  }
+  .crest-bar .crest{display:block;margin:0 auto 6px;}
+  .titleblock{
+    text-align:center;
+    padding:20px 22px 16px;
+    border-top:1px solid var(--rule);
+  }
+  .titleblock h1{
+    font-family:"Times New Roman",serif;
+    color:var(--navy);
+    font-size:34px;
+    margin:0 0 4px;
+    letter-spacing:.5px;
+  }
+  .titleblock .latin{font-style:italic;color:var(--burgundy);font-size:16px;}
+  .titleblock .sub{margin-top:10px;font-size:15px;color:#444;}
+  .infostrip{
+    display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;
+    border-top:1px dashed var(--rule);
+    padding:12px;font-size:14px;color:#333;
+  }
+  .infostrip b{color:var(--navy);}
+
+  /* ---------- Rubric ---------- */
+  .rubric{
+    background:#fff;border:1px solid var(--line);
+    border-left:6px solid var(--burgundy);
+    padding:14px 18px;margin:22px 0 6px;font-size:15.5px;
+  }
+  .rubric h3{margin:0 0 6px;color:var(--navy);font-size:18px;}
+  .rubric ul{margin:6px 0 0;padding-left:20px;}
+  .rubric li{margin:3px 0;}
+
+  /* ---------- Framework legend ---------- */
+  .frameworks{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 4px;
+  }
+  .fwcard{background:#fff;border:1px solid var(--line);padding:10px 12px;font-size:13.5px;}
+  .fwcard b{display:block;color:var(--navy);font-size:14px;margin-bottom:3px;}
+  .fwcard .pip{display:inline-block;font-size:11px;padding:1px 6px;border-radius:8px;background:var(--soft);margin:2px 3px 0 0;border:1px solid var(--line);}
+
+  /* ---------- Sticky progress + timer ---------- */
+  .sticky{
+    position:sticky;top:0;z-index:40;
+    background:var(--navy);color:#f4ead2;
+    display:flex;align-items:center;gap:14px;
+    padding:8px 16px;font-size:14px;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+    border-bottom:2px solid var(--gold);
+    flex-wrap:wrap;
+  }
+  .sticky .brand{font-variant:small-caps;letter-spacing:1px;font-weight:bold;}
+  .sticky .spacer{flex:1;}
+  .sticky #timer{
+    font-size:20px;font-weight:bold;letter-spacing:2px;
+    background:rgba(0,0,0,.25);padding:3px 12px;border:1px solid var(--gold);border-radius:4px;
+  }
+  .sticky #timer.warn{color:#ffd27a;}
+  .sticky #timer.danger{color:#ff9a9a;animation:pulse 1s infinite;}
+  @keyframes pulse{50%{opacity:.5;}}
+  .progress-track{height:6px;background:rgba(255,255,255,.2);flex-basis:100%;border-radius:4px;overflow:hidden;}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e7c873);transition:width .3s;}
+
+  /* ---------- Section ---------- */
+  .section{margin-top:30px;break-inside:avoid;}
+  .sec-head{
+    display:flex;align-items:center;gap:12px;margin-bottom:4px;
+  }
+  .sec-num{
+    width:42px;height:42px;flex:0 0 42px;border-radius:50%;
+    background:var(--burgundy);color:#f4ead2;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:bold;border:2px solid var(--navy);
+    box-shadow:0 0 0 3px #f3ecd8;
+  }
+  .sec-title{font-size:23px;color:var(--navy);margin:0;}
+  .sec-rubric{color:#555;font-size:14px;margin:2px 0 4px;}
+  .sec-rule{border:0;border-top:2px solid var(--navy);margin:8px 0 14px;}
+
+  /* ---------- Question ---------- */
+  .q{background:#fff;border:1px solid var(--line);margin:12px 0;padding:14px 16px;border-radius:3px;}
+  .q-head{display:flex;gap:10px;align-items:flex-start;}
+  .q-no{font-weight:bold;color:var(--burgundy);min-width:30px;}
+  .q-stem{flex:1;}
+  .q-meta{font-size:11.5px;color:#777;margin-top:6px;}
+  .q-meta .tag{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-right:4px;}
+  .q-meta .tag.b{border-color:var(--burgundy);color:var(--burgundy);}
+  .q-meta .tag.k{border-color:var(--navy);color:var(--navy);}
+  .opts{list-style:none;padding:0;margin:10px 0 0;}
+  .opts li{
+    display:flex;align-items:center;gap:10px;cursor:pointer;
+    padding:8px 10px;margin:5px 0;border:1px solid #e7dec9;border-radius:4px;
+    background:#fffdfa;transition:all .12s;
+  }
+  .opts li:hover{border-color:var(--navy);background:#f7f1e1;}
+  .opts li .ltr{
+    width:24px;height:24px;flex:0 0 24px;border-radius:50%;
+    border:1.5px solid var(--navy);display:flex;align-items:center;justify-content:center;
+    font-weight:bold;color:var(--navy);font-size:14px;
+  }
+  .opts li.sel{border-color:var(--burgundy);background:#f6ebe9;}
+  .opts li.sel .ltr{background:var(--burgundy);color:#fff;border-color:var(--burgundy);}
+  /* review states */
+  .opts li.correct{border-color:var(--green);background:#eaf3ec;}
+  .opts li.correct .ltr{background:var(--green);color:#fff;border-color:var(--green);}
+  .opts li.wrong{border-color:var(--red);background:#f8e9e9;}
+  .opts li.wrong .ltr{background:var(--red);color:#fff;border-color:var(--red);}
+  .opts li.dim{opacity:.55;}
+
+  /* ---------- Artwork components ---------- */
+  .figure{margin:14px 0;border:1px solid var(--line);background:#fffdf7;padding:0;border-radius:4px;overflow:hidden;}
+  .figure .figcap{font-size:12.5px;color:#666;border-top:1px dashed var(--line);padding:6px 12px;background:#faf5e9;font-style:italic;}
+  .figure .figbody{padding:14px 16px;}
+
+  /* Notice / sign cards (S1) */
+  .signwall{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+  .sign{
+    text-align:center;border-radius:6px;padding:14px 10px;color:#fff;font-weight:bold;min-height:78px;
+    display:flex;flex-direction:column;justify-content:center;font-size:15px;letter-spacing:.3px;
+  }
+  .sign small{font-weight:normal;font-size:12px;opacity:.85;}
+  .sign.red{background:#9c2a30;} .sign.green{background:#2e6b3e;} .sign.blue{background:#2a4d7a;}
+  .sign.amber{background:#b07a16;} .sign.slate{background:#3a3f4a;}
+
+  /* Message cards (S1) */
+  .msgcard{border:1px solid var(--line);background:#fff;padding:10px 12px;margin:8px 0;border-radius:4px;font-size:15px;}
+  .msgcard .from{font-size:12px;color:var(--burgundy);font-weight:bold;}
+
+  /* Dialogue (S4) */
+  .dialogue{display:flex;flex-direction:column;gap:6px;margin:6px 0;}
+  .bubble{max-width:78%;padding:8px 12px;border-radius:14px;font-size:15px;position:relative;}
+  .bubble.a{align-self:flex-start;background:#eaf0fb;border:1px solid #cfe0f3;border-bottom-left-radius:3px;}
+  .bubble.b{align-self:flex-end;background:#fdeef0;border:1px solid #f3d2d8;border-bottom-right-radius:3px;}
+  .bubble .spk{font-size:11px;color:var(--burgundy);font-weight:bold;display:block;margin-bottom:2px;}
+
+  /* Tables */
+  table.data{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0;}
+  table.data th,table.data td{border:1px solid var(--line);padding:6px 9px;text-align:left;}
+  table.data th{background:var(--navy);color:#f4ead2;}
+  table.data tr:nth-child(even) td{background:#faf5e9;}
+
+  .passage{background:#fffdf7;border-left:4px solid var(--gold);padding:8px 16px;margin:8px 0;font-size:16px;}
+  .passage h4{margin:4px 0;color:var(--navy);}
+
+  /* ---------- Buttons ---------- */
+  .actions{display:flex;gap:12px;justify-content:center;margin:34px 0 10px;flex-wrap:wrap;}
+  button.btn{
+    font-family:"Times New Roman",serif;font-size:16px;cursor:pointer;
+    padding:11px 26px;border-radius:4px;border:2px solid var(--navy);
+    background:var(--navy);color:#f4ead2;letter-spacing:.5px;
+  }
+  button.btn:hover{background:var(--navy-deep);}
+  button.btn.alt{background:#fff;color:var(--navy);}
+  button.btn.alt:hover{background:var(--soft);}
+  button.btn.bur{background:var(--burgundy);border-color:var(--burgundy);}
+  button.btn.bur:hover{background:var(--burgundy-soft);}
+
+  /* ---------- Start screen ---------- */
+  .modal{position:fixed;inset:0;background:rgba(15,29,54,.86);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;}
+  .modal-inner{
+    background:var(--parchment);border:3px double var(--gold);max-width:560px;width:100%;
+    padding:26px 28px;text-align:center;border-radius:6px;
+  }
+  .modal-inner h2{color:var(--navy);margin:0 0 6px;font-size:26px;}
+  .modal-inner p{font-size:15px;color:#3a3a3a;margin:8px 0;}
+  .modal-inner input{
+    font-family:"Times New Roman",serif;font-size:18px;padding:9px 12px;width:80%;
+    border:1.5px solid var(--navy);border-radius:4px;text-align:center;margin:8px 0;
+  }
+  .checks{text-align:left;font-size:13.5px;background:#fff;border:1px solid var(--line);padding:10px 14px;margin:12px 0;border-radius:4px;}
+  .checks li{margin:3px 0;}
+
+  /* ---------- Result ---------- */
+  .result-card{background:#fff;border:2px solid var(--navy);border-radius:6px;padding:22px;margin:20px 0;}
+  .result-card h2{color:var(--navy);margin-top:0;text-align:center;}
+  .scorebig{text-align:center;font-size:54px;color:var(--burgundy);font-weight:bold;margin:6px 0;}
+  .scorebig small{font-size:22px;color:#666;}
+  .secbars{margin:16px 0;}
+  .barrow{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px;}
+  .barrow .lbl{width:230px;}
+  .barrow .track{flex:1;height:18px;background:#efe7d2;border-radius:9px;overflow:hidden;border:1px solid var(--line);}
+  .barrow .fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--burgundy));}
+  .barrow .num{width:54px;text-align:right;font-weight:bold;}
+  .verdict{text-align:center;font-style:italic;color:var(--navy);font-size:16px;margin-top:8px;}
+
+  .hidden{display:none !important;}
+
+  /* SVG tidy */
+  svg.tidy text{font-family:"Times New Roman",serif;}
+  hr.sec-rule+div .q:first-child{margin-top:0;}
+
+  @media(max-width:640px){
+    .frameworks{grid-template-columns:repeat(2,1fr);}
+    body{font-size:17px;}
+    .titleblock h1{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= START SCREEN ================= -->
+<div class="modal" id="startModal">
+  <div class="modal-inner">
+    <svg width="64" height="64" viewBox="0 0 64 64" style="display:block;margin:0 auto 6px;">
+      <circle cx="32" cy="32" r="30" fill="#1a2a4a" stroke="#b08d3c" stroke-width="2"/>
+      <path d="M20 40 L20 22 L32 30 L44 22 L44 40" fill="none" stroke="#b08d3c" stroke-width="2.5"/>
+      <text x="32" y="52" text-anchor="middle" fill="#f4ead2" font-size="9" font-family="Times New Roman" font-style="italic">Ex Unitate Virtus</text>
+    </svg>
+    <h2>Cambridge English Proficiency</h2>
+    <p class="latin" style="color:var(--burgundy);font-style:italic;">KET (A2) &middot; PET (B1) Mock Examination</p>
+    <p>This paper assesses Knowledge, Skills and Attitudes across the full 12-week curriculum, designed within Bloom's Taxonomy, the 5E + PBL framework and 21st-century critical-thinking standards.</p>
+    <input id="nameInput" type="text" placeholder="Enter candidate's full name" maxlength="60" autocomplete="off">
+    <ul class="checks">
+      <li><b>45 multiple-choice questions</b> &middot; five sections &middot; one mark each.</li>
+      <li><b>Time allowed: 40 minutes.</b> The clock starts when you press <i>Begin</i>.</li>
+      <li>Choose <b>one</b> answer per question (A, B, C or D). You may change it before submitting.</li>
+      <li>At the end: instant score, answer review, and a <b>downloadable Word grading report</b>.</li>
+      <li>Levels build progressively: <b>A2 &rarr; A2+ &rarr; B1</b>.</li>
+    </ul>
+    <button class="btn bur" onclick="beginExam()">Begin Examination &raquo;</button>
+    <p style="font-size:12px;color:#888;margin-top:8px;">Pressing Begin starts the 40-minute timer.</p>
+  </div>
+</div>
+
+<!-- ================= STICKY BAR ================= -->
+<div class="sticky hidden" id="stickyBar">
+  <span class="brand">Cambridge KET / PET</span>
+  <span id="candName">Candidate</span>
+  <span class="spacer"></span>
+  <span>Answered: <b id="answeredCount">0</b>/45</span>
+  <span id="timer">40:00</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<!-- ================= MASTHEAD ================= -->
+<div class="wrap">
+  <div class="masthead">
+    <div class="crest-bar">
+      <svg class="crest" width="46" height="46" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="30" fill="#f4ead2" stroke="#b08d3c" stroke-width="2"/>
+        <path d="M20 40 L20 22 L32 30 L44 22 L44 40" fill="none" stroke="#1a2a4a" stroke-width="2.5"/>
+        <circle cx="32" cy="32" r="6" fill="#7a1f2b"/>
+        <text x="32" y="54" text-anchor="middle" fill="#1a2a4a" font-size="8" font-family="Times New Roman" font-style="italic">EST. MMXXVI</text>
+      </svg>
+      University of Cambridge English &bull; Examinations Syndicate Style Paper
+    </div>
+    <div class="titleblock">
+      <h1>English Proficiency Examination</h1>
+      <div class="latin">Key (A2) &amp; Preliminary (B1) &mdash; Mock Assessment</div>
+      <div class="sub"><b>3-Month Comprehensive Curriculum &middot; 12-Week Programme</b></div>
+      <div class="infostrip">
+        <span><b>Candidate:</b> <span id="hCand">&mdash;</span></span>
+        <span><b>Date:</b> <span id="hDate">&mdash;</span></span>
+        <span><b>Centre:</b> ZCode Academy</span>
+        <span><b>Duration:</b> 40 minutes</span>
+        <span><b>Marks:</b> 45</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rubric + Frameworks -->
+  <div class="rubric">
+    <h3>Examination Rubric &amp; Instructions</h3>
+    <ul>
+      <li>This paper has <b>5 sections</b> (Reading &middot; Grammar &amp; Use of English &middot; Vocabulary &middot; Listening-Style Comprehension &middot; Reading &amp; Critical Thinking). Each section contains <b>9 questions</b>.</li>
+      <li>Each item is tagged with its <b>curriculum week</b>, <b>CEFR level</b>, <b>Bloom's level</b>, <b>K-S-A domain</b>, <b>5E phase</b> and the <b>21st-century skill</b> it measures.</li>
+      <li>Difficulty escalates through the paper: Section 1 (A2) &rarr; Section 5 (B1).</li>
+      <li>Read every stimulus &mdash; signs, tables, dialogues and infographics &mdash; <b>before</b> answering.</li>
+    </ul>
+  </div>
+
+  <div class="frameworks">
+    <div class="fwcard"><b>Bloom's Taxonomy</b><span class="pip">Remember</span><span class="pip">Understand</span><span class="pip">Apply</span><span class="pip">Analyze</span><span class="pip">Evaluate</span></div>
+    <div class="fwcard"><b>K-S-A Domains</b><span class="pip">Knowledge</span><span class="pip">Skills</span><span class="pip">Attitudes</span></div>
+    <div class="fwcard"><b>5E + PBL</b><span class="pip">Engage</span><span class="pip">Explore</span><span class="pip">Explain</span><span class="pip">Elaborate</span><span class="pip">Evaluate</span></div>
+    <div class="fwcard"><b>21st-Century Skills</b><span class="pip">Critical Thinking</span><span class="pip">Communication</span><span class="pip">Information Literacy</span><span class="pip">Problem-Solving</span></div>
+  </div>
+
+  <div id="examBody" style="display:none;">
+    <!-- Sections injected by JS -->
+  </div>
+
+  <div class="actions" id="endActions" style="display:none;">
+    <button class="btn bur" onclick="submitExam()">Submit Examination</button>
+    <button class="btn alt" onclick="resetAll()">Reset Paper</button>
+  </div>
+
+  <div id="resultArea"></div>
+</div>
+
+<script>
+/* =================================================================
+   QUESTION BANK — 45 items across 5 sections
+   Each: id, wk, lvl, bloom, ksa, e5, skill, stem, opts[4], ans(0-3),
+         optional stimulus object
+   ================================================================= */
+const SECTIONS = [
+{id:1, title:"Reading &mdash; Notices, Signs &amp; Short Messages", level:"A2 / KET",
+ rubric:"Read each sign, notice or short message and choose the correct option.",
+ weeks:"Weeks 1&ndash;4"},
+{id:2, title:"Grammar &amp; Use of English", level:"A2 &rarr; B1",
+ rubric:"Choose the word or phrase that best completes each sentence.",
+ weeks:"Weeks 1&ndash;10"},
+{id:3, title:"Vocabulary in Context", level:"A2+ &rarr; B1",
+ rubric:"Complete the cloze passages with the most appropriate word.",
+ weeks:"Weeks 2&ndash;11"},
+{id:4, title:"Listening-Style Comprehension", level:"A2+ &rarr; B1",
+ rubric:"Read each dialogue transcript and answer the comprehension question.",
+ weeks:"Weeks 5&ndash;9"},
+{id:5, title:"Reading Comprehension &amp; Critical Thinking", level:"B1 / PET",
+ rubric:"Study the long passage, table and infographic, then answer the questions.",
+ weeks:"Weeks 9&ndash;12"}
+];
+
+const META_LABELS = {
+ bloom:{Remember:"Remember",Understand:"Understand",Apply:"Apply",Analyze:"Analyze",Evaluate:"Evaluate",Create:"Create"},
+ ksa:{K:"Knowledge",S:"Skills",A:"Attitudes"},
+ e5:{Engage:"Engage",Explore:"Explore",Explain:"Explain",Elaborate:"Elaborate",Evaluate:"Evaluate"}
+};
+
+const Q = [
+/* ============ SECTION 1 — Notices / Signs / Short messages ============ */
+{id:"S1Q1", sec:1, wk:1, lvl:"A2", bloom:"Understand", ksa:"K", e5:"Explore", skill:"Information Literacy",
+ stem:"You see this notice at a library. What does it mean?",
+ stimulus:{type:"signwall", items:[
+   {cls:"blue", big:"PLEASE RETURN BOOKS", sub:"to the desk before closing"}
+ ]},
+ opts:["You can keep books forever.","Books must come back before the library shuts.","Books are free to take home.","You must buy the books."],
+ ans:1},
+
+{id:"S1Q2", sec:1, wk:1, lvl:"A2", bloom:"Remember", ksa:"K", e5:"Engage", skill:"Communication",
+ stem:"Which sign tells you that you must NOT do something?",
+ stimulus:{type:"signwall", items:[
+   {cls:"green", big:"PUSH", sub:"to open"},
+   {cls:"red", big:"NO SMOKING", sub:"in this building"},
+   {cls:"blue", big:"INFORMATION", sub:"ask inside"},
+   {cls:"amber", big:"MIND THE STEP", sub:"caution"}
+ ]},
+ opts:["PUSH to open","NO SMOKING in this building","INFORMATION ask inside","MIND THE STEP caution"],
+ ans:1},
+
+{id:"S1Q3", sec:1, wk:2, lvl:"A2", bloom:"Understand", ksa:"K", e5:"Explore", skill:"Information Literacy",
+ stem:"Read the message. Why did Liam write it?",
+ stimulus:{type:"msgcard", from:"From: Liam", body:"Hi Sam &mdash; I'll be five minutes late. Wait for me at the bus stop, not at school. &mdash; L"},
+ opts:["To cancel the meeting completely","To tell Sam the new meeting place and a small delay","To invite Sam to school","To complain about the bus"],
+ ans:1},
+
+{id:"S1Q4", sec:1, wk:2, lvl:"A2", bloom:"Understand", ksa:"S", e5:"Explain", skill:"Communication",
+ stem:"A café window reads: <b>'Closed on Mondays.' When can you definitely NOT get coffee here?</b>",
+ stimulus:{type:"signwall", items:[{cls:"amber", big:"CLOSED", sub:"on Mondays"}]},
+ opts:["Tuesday","Wednesday","Monday","Friday"],
+ ans:2},
+
+{id:"S1Q5", sec:1, wk:3, lvl:"A2", bloom:"Understand", ksa:"K", e5:"Explain", skill:"Information Literacy",
+ stem:"This notice is at a swimming pool. Who is the message for?",
+ stimulus:{type:"signwall", items:[{cls:"blue", big:"SWIMMERS ONLY", sub:"in this lane"}]},
+ opts:["People who are walking","People who are swimming","People who are watching","People who are eating"],
+ ans:1},
+
+{id:"S1Q6", sec:1, wk:3, lvl:"A2", bloom:"Analyze", ksa:"S", e5:"Elaborate", skill:"Critical Thinking",
+ stem:"Two messages arrive. Which one asks you to DO something?",
+ stimulus:{type:"msgcards", items:[
+   {from:"From: Mum", body:"The cake in the fridge is for Sunday."},
+   {from:"From: Coach", body:"Bring your football boots to practice today."}
+ ]},
+ opts:["Mum's message","Coach's message","Both","Neither"],
+ ans:1},
+
+{id:"S1Q7", sec:1, wk:4, lvl:"A2", bloom:"Understand", ksa:"K", e5:"Explore", skill:"Information Literacy",
+ stem:"You read: <b>'Keep off the grass.'</b> What should you do?",
+ opts:["Walk on the grass","Stay off the grass","Cut the grass","Plant grass"],
+ ans:1},
+
+{id:"S1Q8", sec:1, wk:4, lvl:"A2", bloom:"Apply", ksa:"S", e5:"Elaborate", skill:"Problem-Solving",
+ stem:"A tourist sign shows: hospital &rarr; left, museum &rarr; right, hotel &rarr; straight on. You need a doctor. Which way do you turn?",
+ opts:["Right","Straight on","Left","Turn back"],
+ ans:2},
+
+{id:"S1Q9", sec:1, wk:4, lvl:"A2", bloom:"Evaluate", ksa:"A", e5:"Evaluate", skill:"Critical Thinking",
+ stem:"You see four signs. Which one is most likely a SAFETY (not information) instruction?",
+ opts:["'Tickets sold here'","'Wet floor &mdash; take care'","'Sale now on'","'Staff wanted'"],
+ ans:1},
+
+/* ============ SECTION 2 — Grammar & Use of English ============ */
+{id:"S2Q1", sec:2, wk:1, lvl:"A2", bloom:"Apply", ksa:"S", e5:"Explain", skill:"Problem-Solving",
+ stem:"She ____ tea every morning before school.",
+ opts:["drink","drinks","drinking","is drink"],
+ ans:1},
+
+{id:"S2Q2", sec:2, wk:1, lvl:"A2", bloom:"Understand", ksa:"K", e5:"Explore", skill:"Communication",
+ stem:"Be quiet! The baby ____ right now.",
+ opts:["sleeps","is sleeping","sleep","slept"],
+ ans:1},
+
+{id:"S2Q3", sec:2, wk:2, lvl:"A2", bloom:"Apply", ksa:"S", e5:"Explain", skill:"Problem-Solving",
+ stem:"I ____ go to the gym. I go twice a month, so not very often.",
+ opts:["always","usually","sometimes","rarely"],
+ ans:3},
+
+{id:"S2Q4", sec:2, wk:3, lvl:"A2", bloom:"Apply", ksa:"S", e5:"Explain", skill:"Problem-Solving",
+ stem:"My brother ____ playing chess. It's his favourite hobby.",
+ opts:["like","likes","don't like","liking"],
+ ans:1},
+
+{id:"S2Q5", sec:2, wk:3, lvl:"A2", bloom:"Apply", ksa:"S", e5:"Elaborate", skill:"Problem-Solving",
+ stem:"&mdash; Can you swim? &mdash; Yes, I ____.",
+ opts:["can","can't","could","do"],
+ ans:0},
+
+{id:"S2Q6", sec:2, wk:5, lvl:"A2+", bloom:"Apply", ksa:"S", e5:"Explain", skill:"Problem-Solving",
+ stem:"Last summer we ____ to Spain for our holiday.",
+ opts:["goed","went","gone","go"],
+ ans:1},
+
+{id:"S2Q7", sec:2, wk:6, lvl:"A2+", bloom:"Analyze", ksa:"S", e5:"Elaborate", skill:"Critical Thinking",
+ stem:"Mount Everest is ____ mountain in the world.",
+ opts:["high","higher","highest","the highest"],
+ ans:3},
+
+{id:"S2Q8", sec:2, wk:7, lvl:"B1", bloom:"Apply", ksa:"S", e5:"Explain", skill:"Problem-Solving",
+ stem:"Look at those clouds! It ____ rain soon.",
+ opts:["will","is going to","would","shall"],
+ ans:1},
+
+{id:"S2Q9", sec:2, wk:10, lvl:"B1", bloom:"Analyze", ksa:"S", e5:"Evaluate", skill:"Critical Thinking",
+ stem:"If you ____ water to 100&deg;C, it ____.",
+ opts:["heat / boils","heat / will boil","heated / boils","will heat / boil"],
+ ans:1},
+
+/* ============ SECTION 3 — Vocabulary in Context ============ */
+{id:"S3Q1", sec:3, wk:2, lvl:"A2", bloom:"Understand", ksa:"K", e5:"Engage", skill:"Communication",
+ stem:"I usually ____ up at 6.30 every day.",
+ opts:["wake","stand","go","get"],
+ ans:3},
+
+{id:"S3Q2", sec:3, wk:2, lvl:"A2", bloom:"Understand", ksa:"K", e5:"Explain", skill:"Communication",
+ stem:"A person who teaches at school is a ____.",
+ opts:["student","teacher","doctor","driver"],
+ ans:1},
+
+{id:"S3Q3", sec:3, wk:3, lvl:"A2", bloom:"Understand", ksa:"K", e5:"Explore", skill:"Information Literacy",
+ stem:"Football, tennis and swimming are all kinds of ____.",
+ opts:["food","sport","music","school subject"],
+ ans:1},
+
+{id:"S3Q4", sec:3, wk:4, lvl:"A2", bloom:"Understand", ksa:"K", e5:"Explore", skill:"Information Literacy",
+ stem:"You can borrow books from a ____.",
+ opts:["bakery","library","butcher","garage"],
+ ans:1},
+
+{id:"S3Q5", sec:3, wk:5, lvl:"A2+", bloom:"Understand", ksa:"K", e5:"Explain", skill:"Communication",
+ stem:"When it rains a lot, you should take an ____.",
+ opts:["umbrella","coat","hat","sun cream"],
+ ans:0},
+
+{id:"S3Q6", sec:3, wk:6, lvl:"A2+", bloom:"Apply", ksa:"K", e5:"Elaborate", skill:"Communication",
+ stem:"These shoes don't ____ me &mdash; they're too small.",
+ opts:["suit","fit","match","wear"],
+ ans:1},
+
+{id:"S3Q7", sec:3, wk:8, lvl:"A2+", bloom:"Apply", ksa:"K", e5:"Elaborate", skill:"Problem-Solving",
+ stem:"If you feel ill, you should make an appointment to see a ____.",
+ opts:["teacher","doctor","waiter","pilot"],
+ ans:1},
+
+{id:"S3Q8", sec:3, wk:10, lvl:"B1", bloom:"Apply", ksa:"S", e5:"Elaborate", skill:"Communication",
+ stem:"The phrasal verb 'give up' most nearly means ____.",
+ opts:["present a gift","stop trying","get up","give away money"],
+ ans:1},
+
+{id:"S3Q9", sec:3, wk:11, lvl:"B1", bloom:"Analyze", ksa:"S", e5:"Evaluate", skill:"Critical Thinking",
+ stem:"Choose the correct collocation: a ____ decision.",
+ opts:["strong","heavy","big","tough"],
+ ans:3},
+
+/* ============ SECTION 4 — Listening-style (dialogue transcripts) ============ */
+{id:"S4Q1", sec:4, wk:5, lvl:"A2+", bloom:"Understand", ksa:"S", e5:"Explore", skill:"Communication",
+ stem:"Where did the woman go on holiday?",
+ stimulus:{type:"dialogue", lines:[
+   {spk:"A: Hi Maria, how was your trip?", side:"a"},
+   {spk:"B: Great! We spent a week on the beach in Greece.", side:"b"}
+ ]},
+ opts:["To the mountains","To the beach in Greece","To a city museum","She stayed home"],
+ ans:1},
+
+{id:"S4Q2", sec:4, wk:5, lvl:"A2+", bloom:"Understand", ksa:"S", e5:"Explain", skill:"Communication",
+ stem:"What was the weather like yesterday?",
+ stimulus:{type:"dialogue", lines:[
+   {spk:"A: Did you walk to school yesterday?", side:"a"},
+   {spk:"B: No way. It poured with rain the whole morning!", side:"b"}
+ ]},
+ opts:["Sunny and hot","Snowy","Very rainy","Windy but dry"],
+ ans:2},
+
+{id:"S4Q3", sec:4, wk:6, lvl:"A2+", bloom:"Understand", ksa:"S", e5:"Explain", skill:"Problem-Solving",
+ stem:"How much does the jacket cost?",
+ stimulus:{type:"dialogue", lines:[
+   {spk:"A: Excuse me, how much is this jacket?", side:"a"},
+   {spk:"B: It was £80, but there's 25% off in the sale today.", side:"b"}
+ ]},
+ opts:["£80","£60","£20","£100"],
+ ans:1},
+
+{id:"S4Q4", sec:4, wk:7, lvl:"B1", bloom:"Analyze", ksa:"S", e5:"Elaborate", skill:"Critical Thinking",
+ stem:"What is Tom's PLAN for the weekend?",
+ stimulus:{type:"dialogue", lines:[
+   {spk:"A: Are you free on Saturday, Tom?", side:"a"},
+   {spk:"B: Actually, my cousins and I have already booked cinema tickets &mdash; we're seeing the new film.", side:"b"}
+ ]},
+ opts:["He has no plans yet","He's going to the cinema with his cousins","He might go shopping","He is staying at home"],
+ ans:1},
+
+{id:"S4Q5", sec:4, wk:8, lvl:"B1", bloom:"Understand", ksa:"A", e5:"Explain", skill:"Communication",
+ stem:"What advice does the doctor give?",
+ stimulus:{type:"dialogue", lines:[
+   {spk:"A: I've had a sore throat for three days, doctor.", side:"a"},
+   {spk:"B: You should drink warm fluids and rest. Don't talk too much.", side:"b"}
+ ]},
+ opts:["Talk as much as possible","Drink warm fluids and rest","Eat spicy food","Go to school immediately"],
+ ans:1},
+
+{id:"S4Q6", sec:4, wk:8, lvl:"B1", bloom:"Analyze", ksa:"S", e5:"Elaborate", skill:"Critical Thinking",
+ stem:"What does the woman imply about the concert?",
+ stimulus:{type:"dialogue", lines:[
+   {spk:"A: Did you enjoy the concert last night?", side:"a"},
+   {spk:"B: The singing was wonderful, but honestly the seats were terribly uncomfortable.", side:"b"}
+ ]},
+ opts:["She loved everything","She liked the singing but not the seats","She hated the singing","She didn't attend"],
+ ans:1},
+
+{id:"S4Q7", sec:4, wk:9, lvl:"B1", bloom:"Analyze", ksa:"S", e5:"Evaluate", skill:"Critical Thinking",
+ stem:"What is the speaker's MAIN point?",
+ stimulus:{type:"dialogue", lines:[
+   {spk:"A: Why should I read news from several websites?", side:"a"},
+   {spk:"B: Because one site may show only one side. Reading widely helps you judge what's really true.", side:"b"}
+ ]},
+ opts:["Reading news is a waste of time","One website is always enough","Comparing sources improves your judgement of truth","News websites are always wrong"],
+ ans:2},
+
+{id:"S4Q8", sec:4, wk:9, lvl:"B1", bloom:"Analyze", ksa:"A", e5:"Elaborate", skill:"Communication",
+ stem:"What attitude does speaker B show?",
+ stimulus:{type:"dialogue", lines:[
+   {spk:"A: Our group project is due tomorrow &mdash; I haven't started!", side:"a"},
+   {spk:"B: Don't worry. Let's divide the work right now and finish it together.", side:"b"}
+ ]},
+ opts:["Panicked and helpless","Calm and cooperative","Angry and rude","Bored and uninterested"],
+ ans:1},
+
+{id:"S4Q9", sec:4, wk:9, lvl:"B1", bloom:"Evaluate", ksa:"A", e5:"Evaluate", skill:"Communication",
+ stem:"B suggests the BEST way to handle the situation. This shows the 21st-century skill of ____.",
+ stimulus:{type:"dialogue", lines:[
+   {spk:"A: There's a problem with our plan and nobody agrees.", side:"a"},
+   {spk:"B: Let's each explain our idea, then vote on the strongest one.", side:"b"}
+ ]},
+ opts:["Ignoring others","Teamwork and collaboration","Working alone in silence","Giving up immediately"],
+ ans:1},
+
+/* ============ SECTION 5 — Reading & Critical Thinking ============ */
+];
+
+/* Passage for Section 5 */
+const S5_PASSAGE = {
+ title:"The Quiet Power of Public Libraries",
+ body:`<p>For over a hundred years, public libraries have offered free access to books, newspapers and &mdash; more recently &mdash; computers and the internet. Yet in an age when almost everyone carries a smartphone, some people ask whether libraries are still necessary.</p>
+ <p>The data tells a different story. A recent national survey found that <b>62% of people who earn the least money</b> use the library's free computers to look for jobs, write CVs and contact family abroad. For them, the library is not a luxury; it is a lifeline. Libraries also run free classes in reading, languages and digital skills, which particularly help new arrivals to a country.</p>
+ <p>Critics argue that books are cheap online. This is true &mdash; but only for those who can already afford a device and a fast internet connection. A library, by contrast, charges nothing and turns no one away. As one librarian put it, <i>"We are the only place left where you can simply sit, think and learn without being asked to buy something."</i></p>`,
+ intro:"Read the passage, then study the table and infographic below."
+};
+
+const S5_QUESTIONS = [
+{id:"S5Q1", sec:5, wk:9, lvl:"B1", bloom:"Understand", ksa:"S", e5:"Explore", skill:"Information Literacy",
+ stem:"What is the MAIN idea of the passage?",
+ opts:["Libraries are no longer useful","Libraries remain important, especially for people on low incomes","Smartphones have replaced all books","Libraries are too expensive to run"],
+ ans:1},
+{id:"S5Q2", sec:5, wk:9, lvl:"B1", bloom:"Remember", ksa:"K", e5:"Explain", skill:"Information Literacy",
+ stem:"According to the passage, what percentage of the lowest earners use the library's free computers?",
+ opts:["25%","45%","62%","80%"],
+ ans:2},
+{id:"S5Q3", sec:5, wk:10, lvl:"B1", bloom:"Analyze", ksa:"S", e5:"Elaborate", skill:"Critical Thinking",
+ stem:"The critic's argument is that books are cheap online. How does the writer respond?",
+ opts:["By agreeing completely","By pointing out this ignores people who cannot afford devices or internet","By saying critics are stupid","By changing the subject to history"],
+ ans:1},
+{id:"S5Q4", sec:5, wk:10, lvl:"B1", bloom:"Analyze", ksa:"A", e5:"Evaluate", skill:"Critical Thinking",
+ stem:"Which word best describes the writer's tone?",
+ opts:["Angry","Balanced and persuasive","Confused","Humorous"],
+ ans:1},
+{id:"S5Q5", sec:5, wk:11, lvl:"B1", bloom:"Evaluate", ksa:"A", e5:"Evaluate", skill:"Critical Thinking",
+ stem:"The librarian's quote is used to support which idea?",
+ opts:["Libraries sell many products","Libraries are a free, welcoming space for thinking and learning","Libraries should charge fees","Libraries are only for reading books"],
+ ans:1}
+];
+
+/* Add passage-based items */
+Q.push(...S5_QUESTIONS);
+
+/* 4 more critical-thinking items based on an infographic */
+const S5_GRAPH_QS = [
+{id:"S5Q6", sec:5, wk:9, lvl:"B1", bloom:"Analyze", ksa:"S", e5:"Explore", skill:"Information Literacy",
+ stem:"Using the infographic below, which activity is the MOST popular reason adults visit the library?",
+ stimulus:{type:"infographic"},
+ opts:["Borrowing books","Using computers","Attending classes","Reading newspapers"]},
+{id:"S5Q7", sec:5, wk:9, lvl:"B1", bloom:"Remember", ksa:"K", e5:"Explain", skill:"Information Literacy",
+ stem:"According to the table, how many library visits were recorded in 2023?",
+ stimulus:{type:"table"},
+ opts:["4.1 million","5.2 million","6.0 million","3.8 million"]},
+{id:"S5Q8", sec:5, wk:11, lvl:"B1", bloom:"Evaluate", ksa:"S", e5:"Evaluate", skill:"Problem-Solving",
+ stem:"What trend do the data (table + infographic) suggest about libraries?",
+ stimulus:{type:"both"},
+ opts:["They are dying out completely","They are adapting and still heavily used","They only serve old people","They have stopped offering digital services"]},
+{id:"S5Q9", sec:5, wk:12, lvl:"B1", bloom:"Evaluate", ksa:"A", e5:"Evaluate", skill:"Critical Thinking",
+ stem:"You are asked to write a report recommending whether your town should keep its library. Which source of evidence is MOST reliable?",
+ opts:["A friend's personal opinion","A single tweet","A government survey with clear methods","An advertisement for e-books"]},
+];
+/* give them answer keys */
+S5_GRAPH_QS[0].ans = 0;
+S5_GRAPH_QS[1].ans = 1;
+S5_GRAPH_QS[2].ans = 1;
+S5_GRAPH_QS[3].ans = 2;
+S5_GRAPH_QS.forEach(q=>q.opts = q.opts || (q.stem.includes("MOST popular")? ["Borrowing books","Using computers","Attending classes","Reading newspapers"]:["4.1 million","5.2 million","6.0 million","3.8 million"]));
+Q.push(...S5_GRAPH_QS);
+
+/* =================================================================
+   STATE
+   ================================================================= */
+let answers = {};        // qid -> 0..3
+let timeLeft = 40*60;    // seconds
+let timerId = null;
+let submitted = false;
+let candidate = "Candidate";
+
+/* =================================================================
+   BUILD DOM
+   ================================================================= */
+function buildExam(){
+  const body = document.getElementById('examBody');
+  let html = "";
+  SECTIONS.forEach(sec=>{
+    html += `<section class="section" id="sec${sec.id}">
+      <div class="sec-head">
+        <div class="sec-num">${roman(sec.id)}</div>
+        <div>
+          <h2 class="sec-title">${sec.title}</h2>
+          <div class="sec-rubric">${sec.rubric} &nbsp;<span style="color:var(--burgundy)">|</span>&nbsp; ${sec.weeks} &nbsp;<span style="color:var(--burgundy)">|</span>&nbsp; ${sec.level}</div>
+        </div>
+      </div>
+      <hr class="sec-rule">`;
+
+    /* Section 5 gets the shared passage before its questions */
+    if(sec.id===5){
+      html += `<div class="passage"><h4>${S5_PASSAGE.title}</h4>${S5_PASSAGE.body}</div>`;
+      /* data table */
+      html += `<div class="figure"><div class="figbody">
+        <table class="data">
+          <tr><th>Year</th><th>Library visits (millions)</th><th>Free computer sessions (millions)</th></tr>
+          <tr><td>2019</td><td>4.1</td><td>1.5</td></tr>
+          <tr><td>2021</td><td>3.2</td><td>2.0</td></tr>
+          <tr><td>2023</td><td>5.2</td><td>2.6</td></tr>
+          <tr><td>2025</td><td>6.0</td><td>3.1</td></tr>
+        </table></div>
+        <div class="figcap">Table 1 &mdash; National library usage, 2019&ndash;2025 (Office for Public Statistics).</div></div>`;
+      /* infographic */
+      html += `<div class="figure"><div class="figbody">
+        <h4 style="margin:0 0 6px;color:var(--navy);">Why adults visit the library (%)</h4>
+        ${barSVG()}
+        </div><div class="figcap">Figure 1 &mdash; Survey of 2,400 adults (multiple answers allowed).</div></div>`;
+    }
+
+    /* questions */
+    const qs = Q.filter(q=>q.sec===sec.id);
+    qs.forEach((q,i)=>{
+      html += `<div class="q" id="q_${q.id}">
+        <div class="q-head">
+          <div class="q-no">${i+1}.</div>
+          <div class="q-stem">
+            <div>${q.stem}</div>
+            ${renderStimulus(q)}
+            <ul class="opts" data-qid="${q.id}">
+              ${q.opts.map((o,idx)=>`<li data-idx="${idx}" onclick="choose('${q.id}',${idx})"><span class="ltr">${String.fromCharCode(65+idx)}</span><span>${o}</span></li>`).join("")}
+            </ul>
+            <div class="q-meta">
+              <span class="tag">Wk ${q.wk}</span>
+              <span class="tag">${q.lvl}</span>
+              <span class="tag b">${q.bloom}</span>
+              <span class="tag k">${q.ksa}-${META_LABELS.ksa[q.ksa]}</span>
+              <span class="tag">5E: ${q.e5}</span>
+              <span class="tag">${q.skill}</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    });
+    html += `</section>`;
+  });
+  body.innerHTML = html;
+}
+
+function renderStimulus(q){
+  if(!q.stimulus) return "";
+  const s = q.stimulus;
+  if(s.type==="signwall"){
+    return `<div class="figure" style="margin-top:10px;"><div class="figbody"><div class="signwall">
+      ${s.items.map(it=>`<div class="sign ${it.cls}">${it.big}<small><br>${it.sub||""}</small></div>`).join("")}
+    </div></div></div>`;
+  }
+  if(s.type==="msgcard"){
+    return `<div class="figure" style="margin-top:10px;"><div class="figbody"><div class="msgcard"><span class="from">${s.from}</span><br>${s.body}</div></div></div>`;
+  }
+  if(s.type==="msgcards"){
+    return `<div class="figure" style="margin-top:10px;"><div class="figbody">${
+      s.items.map(it=>`<div class="msgcard"><span class="from">${it.from}</span><br>${it.body}</div>`).join("")
+    }</div></div>`;
+  }
+  if(s.type==="dialogue"){
+    return `<div class="figure" style="margin-top:10px;"><div class="figbody"><div class="dialogue">${
+      s.lines.map(l=>{
+        const label = (l.spk.split(':')[0]||'').trim();
+        const text = l.txt || l.spk.replace(/^[A-Za-z]\s*:\s*/,'');
+        return `<div class="bubble ${l.side}"><span class="spk">${label}</span>${text}</div>`;
+      }).join("")
+    }</div></div></div>`;
+  }
+  if(s.type==="infographic"||s.type==="table"||s.type==="both"){
+    return ""; /* shared figures already rendered at section top */
+  }
+  return "";
+}
+
+function barSVG(){
+  const data=[["Borrow books",76],["Use computers",58],["Attend a class",34],["Read newspapers",29],["Bring children",47]];
+  let bars="";
+  const W=560,H=200, pad=120, barH=24, gap=10;
+  data.forEach((d,i)=>{
+    const y=i*(barH+gap)+6;
+    const w=(d[1]/100)*(W-pad);
+    bars+=`<rect x="${pad}" y="${y}" width="${w}" height="${barH}" fill="#1a2a4a"/>`;
+    bars+=`<text x="${pad-6}" y="${y+barH-6}" text-anchor="end" font-size="13" fill="#1b1b1b">${d[0]}</text>`;
+    bars+=`<text x="${pad+w+5}" y="${y+barH-6}" font-size="13" font-weight="bold" fill="#7a1f2b">${d[1]}%</text>`;
+  });
+  return `<svg class="tidy" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:600px;">${bars}</svg>`;
+}
+
+function roman(n){return ["I","II","III","IV","V"][n-1];}
+
+/* =================================================================
+   INTERACTION
+   ================================================================= */
+function choose(qid,idx){
+  if(submitted) return;
+  answers[qid]=idx;
+  const ul = document.querySelector(`.opts[data-qid="${qid}"]`);
+  ul.querySelectorAll('li').forEach((li,i)=>{
+    li.classList.toggle('sel', i===idx);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const n = Object.keys(answers).length;
+  document.getElementById('answeredCount').textContent = n;
+  document.getElementById('progressFill').style.width = (n/45*100)+"%";
+}
+
+function beginExam(){
+  const name = document.getElementById('nameInput').value.trim();
+  candidate = name ? name : "Candidate";
+  document.getElementById('startModal').classList.add('hidden');
+  document.getElementById('stickyBar').classList.remove('hidden');
+  document.getElementById('examBody').style.display='block';
+  document.getElementById('endActions').style.display='flex';
+  document.getElementById('hCand').textContent = candidate;
+  document.getElementById('candName').textContent = candidate;
+  const d = new Date();
+  document.getElementById('hDate').textContent = d.toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
+  buildExam();
+  startTimer();
+  window.scrollTo(0,0);
+}
+
+function startTimer(){
+  if(timerId) clearInterval(timerId);
+  tickTimer();
+  timerId = setInterval(tickTimer,1000);
+}
+function tickTimer(){
+  const el = document.getElementById('timer');
+  const m = Math.floor(timeLeft/60), s = timeLeft%60;
+  el.textContent = String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');
+  el.classList.toggle('warn', timeLeft<=300 && timeLeft>60);
+  el.classList.toggle('danger', timeLeft<=60);
+  if(timeLeft<=0){ clearInterval(timerId); submitExam(true); return; }
+  timeLeft--;
+}
+
+function submitExam(auto){
+  if(submitted) return;
+  submitted = true;
+  if(timerId) clearInterval(timerId);
+  if(!auto && timeLeft>0){ /* manual submit fine */ }
+  renderReview();
+  renderResult();
+  document.getElementById('endActions').scrollIntoView({behavior:'smooth'});
+}
+
+function renderReview(){
+  document.querySelectorAll('.opts').forEach(ul=>{
+    const qid = ul.dataset.qid;
+    const q = Q.find(x=>x.id===qid);
+    const chosen = answers[qid];
+    ul.querySelectorAll('li').forEach((li,i)=>{
+      li.onclick=null;
+      li.classList.remove('sel');
+      if(i===q.ans) li.classList.add('correct');
+      if(chosen===i && chosen!==q.ans) li.classList.add('wrong');
+      if(i!==q.ans && i!==chosen) li.classList.add('dim');
+    });
+  });
+}
+
+/* =================================================================
+   SCORING + RESULT
+   ================================================================= */
+function scoreAll(){
+  let total=0; const bySec={};
+  Q.forEach(q=>{
+    const ok = answers[q.id]===q.ans ? 1:0;
+    total+=ok;
+    bySec[q.sec] = bySec[q.sec] || {got:0,n:0};
+    bySec[q.sec].got+=ok; bySec[q.sec].n++;
+  });
+  return {total, bySec};
+}
+
+function renderResult(){
+  const {total,bySec} = scoreAll();
+  const pct = Math.round(total/45*100);
+  const band = pct>=85?"Pass with Distinction (B1 ready)":pct>=70?"Pass (B1)":pct>=55?"Pass (A2+)":"Needs further study (A2)";
+  const bandColor = pct>=70?"var(--green)":pct>=55?"var(--amber)":"var(--red)";
+
+  let bars="";
+  SECTIONS.forEach(s=>{
+    const b = bySec[s.id]||{got:0,n:9};
+    const p = Math.round(b.got/b.n*100);
+    bars+=`<div class="barrow">
+      <div class="lbl">${roman(s.id)}. ${stripTags(s.title)} <br><span style="font-size:11px;color:#888">${s.level}</span></div>
+      <div class="track"><div class="fill" style="width:${p}%"></div></div>
+      <div class="num">${b.got}/${b.n}</div>
+    </div>`;
+  });
+
+  const html = `
+  <div class="result-card">
+    <h2>Examination Result</h2>
+    <div style="text-align:center;color:#555;">Candidate: <b style="color:var(--navy)">${escapeHtml(candidate)}</b><br>${new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'})}</div>
+    <div class="scorebig">${total}<small>/45</small></div>
+    <div style="text-align:center;color:${bandColor};font-weight:bold;">${pct}% &mdash; ${band}</div>
+    <div class="secbars">${bars}</div>
+    <div class="verdict">Answers reviewed above (green = correct, red = your incorrect choice). Download the full grading report below.</div>
+    <div class="actions">
+      <button class="btn bur" onclick="downloadReport()">Download Word Grading Report</button>
+      <button class="btn alt" onclick="window.scrollTo({top:0,behavior:'smooth'})">Review Paper</button>
+      <button class="btn alt" onclick="resetAll()">Take Again</button>
+    </div>
+  </div>`;
+  document.getElementById('resultArea').innerHTML = html;
+}
+
+function resetAll(){
+  if(!confirm("Reset the exam? All answers and the timer will be cleared.")) return;
+  answers={}; submitted=false; timeLeft=40*60;
+  document.getElementById('resultArea').innerHTML="";
+  document.getElementById('examBody').innerHTML="";
+  document.getElementById('examBody').style.display='none';
+  document.getElementById('endActions').style.display='none';
+  document.getElementById('stickyBar').classList.add('hidden');
+  document.getElementById('startModal').classList.remove('hidden');
+  document.getElementById('nameInput').value = candidate==="Candidate"?"":candidate;
+  document.getElementById('timer').textContent="40:00";
+  document.getElementById('timer').classList.remove('warn','danger');
+  updateProgress();
+}
+
+/* =================================================================
+   WORD REPORT GENERATOR (MSO Word-compatible HTML)
+   ================================================================= */
+function downloadReport(){
+  const {total,bySec} = scoreAll();
+  const pct = Math.round(total/45*100);
+  const band = pct>=85?"Pass with Distinction":pct>=70?"Pass (B1)":pct>=55?"Pass (A2+)":"Needs further study";
+  const dateStr = new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
+
+  /* ---- per-item table rows ---- */
+  let itemRows = Q.map((q,i)=>{
+    const chosen = answers[q.id];
+    const correct = chosen===q.ans;
+    const mark = chosen===undefined? "&ndash;" : (correct?"&#10003;":"&#10007;");
+    const yourTxt = chosen===undefined? "<i>Unanswered</i>" : String.fromCharCode(65+chosen)+". "+escapeHtml(q.opts[chosen]);
+    const correctTxt = String.fromCharCode(65+q.ans)+". "+escapeHtml(q.opts[q.ans]);
+    return `<tr>
+      <td>${i+1}</td><td>S${q.sec}</td><td>${q.wk}</td><td>${q.lvl}</td>
+      <td>${q.bloom}</td><td>${q.ksa}</td><td>${q.e5}</td><td>${q.skill}</td>
+      <td style="text-align:center">${mark}</td>
+      <td>${stripTags(q.stem)}</td><td>${yourTxt}</td><td>${correctTxt}</td>
+    </tr>`;
+  }).join("");
+
+  /* ---- section audits ---- */
+  let secAudit="";
+  SECTIONS.forEach(s=>{
+    const qs = Q.filter(q=>q.sec===s.id);
+    const b = bySec[s.id]||{got:0,n:qs.length};
+    const p = Math.round(b.got/b.n*100);
+    const misses = qs.filter(q=>answers[q.id]!==q.ans);
+    const missTopics = [...new Set(misses.map(q=>"Wk "+q.wk))].join(", ")||"none";
+    const missBloom = [...new Set(misses.map(q=>q.bloom))].join(", ")||"none";
+    const missKsa = [...new Set(misses.map(q=>q.ksa))].join(", ")||"none";
+
+    /* strengths/weaknesses derived from data */
+    const strengths = [], weaknesses=[], improvements=[];
+    if(p>=80) strengths.push("Strong command of this section's material ("+p+"% accuracy).");
+    if(p>=80) strengths.push("Reliable "+ dominantBloom(qs,answers)+" recall.");
+    if(p<55) weaknesses.push("Accuracy below mastery threshold ("+p+"%).");
+    if(misses.length>0) weaknesses.push("Missed items cluster on weeks: "+missTopics+".");
+    if(missBloom!=="none") weaknesses.push("Weakness at Bloom level(s): "+missBloom+".");
+    if(missKsa!=="none") weaknesses.push("Gaps in K-S-A domain(s): "+missKsa+".");
+
+    if(p<80) improvements.push("Re-teach/practise the curriculum weeks flagged above.");
+    if(missBloom.includes("Apply")) improvements.push("Add drilling of grammar/vocab in fresh contexts (Apply-level transfer).");
+    if(missBloom.includes("Analyze")) improvements.push("Use paired-text and inference tasks to build analysis.");
+    if(missBloom.includes("Evaluate")) improvements.push("Introduce short argument-evaluation and evidence-ranking tasks.");
+    if(missKsa.includes("A")) improvements.push("Strengthen Attitudes domain via discussion/reflection prompts (collaboration, open-mindedness).");
+    if(missKsa.includes("K")) improvements.push("Reinforce declarative Knowledge with vocabulary/spelling drilling.");
+    if(missKsa.includes("S")) improvements.push("Build procedural Skills through timed cloze & error-correction sets.");
+    if(improvements.length===0) improvements.push("Maintain through spaced revision; introduce slightly harder B1+ extension items.");
+
+    /* item-design commentary (independent of student) */
+    const itemAudit = itemDesignNotes(s, qs);
+
+    secAudit += `
+    <h3 style="margin:18px 0 4px;">Section ${roman(s.id)} &mdash; ${stripTags(s.title)}</h3>
+    <p><b>${b.got} / ${b.n}</b> &nbsp;(${p}%) &nbsp;| Level: ${s.level} | ${s.weeks}</p>
+    <table class="r"><tr>
+      <th style="width:33%">Strengths</th><th style="width:33%">Weaknesses</th><th style="width:34%">Areas for Improvement</th>
+    </tr><tr>
+      <td>${strengths.map(x=>"&bull; "+x).join("<br>")||"&bull; No standout strengths flagged."}</td>
+      <td>${weaknesses.map(x=>"&bull; "+x).join("<br>")||"&bull; None &mdash; full mastery."}</td>
+      <td>${improvements.map(x=>"&#10148; "+x).join("<br>")}</td>
+    </tr></table>
+    <p style="font-size:11.5px;color:#555;margin-top:6px;"><b>Item-design audit (teacher/curriculum):</b> ${itemAudit}</p>`;
+  });
+
+  /* ---- framework coverage ---- */
+  const bloomSpread = tally(Q.map(q=>q.bloom));
+  const ksaSpread = tally(Q.map(q=>q.ksa));
+  const e5Spread = tally(Q.map(q=>q.e5));
+  const cov = `
+    <h3>Framework Coverage &amp; Cognitive-Load Notes</h3>
+    <p><b>Bloom's spread:</b> ${fmtTally(bloomSpread,"bloom")}<br>
+       <b>K-S-A balance:</b> ${fmtTally(ksaSpread,"ksa")}<br>
+       <b>5E phases:</b> ${fmtTally(e5Spread,"e5")}</p>
+    <p style="font-size:12px;">Cognitive load is managed by progressive difficulty (A2&rarr;B1), chunked sections, shared stimuli for clustered items (reducing extraneous load), and explicit tagging that supports metacognition (germane load). The mix of Remember/Understand items (baseline) with Analyze/Evaluate items (higher-order) aligns with PET's reasoning demands while keeping KET-accessible entry points.</p>
+  `;
+
+  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head><meta charset='utf-8'><title>Grading Report &mdash; ${escapeHtml(candidate)}</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+  @page{size:A4;margin:2cm;}
+  body{font-family:"Times New Roman",serif;font-size:11pt;color:#1b1b1b;}
+  h1{color:#1a2a4a;font-size:22pt;margin:0;text-align:center;}
+  h2{color:#7a1f2b;font-size:14pt;border-bottom:2px solid #1a2a4a;padding-bottom:3px;}
+  h3{color:#1a2a4a;font-size:13pt;}
+  .sub{text-align:center;color:#555;margin-top:2px;}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt;}
+  table.r td,table.r th{border:1px solid #999;padding:4px 6px;vertical-align:top;}
+  th{background:#1a2a4a;color:#fff;text-align:left;}
+  .scorebox{text-align:center;border:2px solid #1a2a4a;padding:10px;margin:10px 0;}
+  .big{font-size:30pt;color:#7a1f2b;font-weight:bold;}
+  hr{border:0;border-top:1px solid #aaa;}
+  .ok{color:#2e6b3e;font-weight:bold;} .no{color:#8a1f24;font-weight:bold;}
+</style></head>
+<body>
+
+<h1>Cambridge English Proficiency Examination</h1>
+<p class="sub"><i>Automated Grading &amp; Item-Design Report &mdash; KET (A2) / PET (B1)</i></p>
+<hr>
+
+<table class="r"><tr>
+  <td><b>Candidate:</b> ${escapeHtml(candidate)}</td>
+  <td><b>Date:</b> ${dateStr}</td>
+  <td><b>Centre:</b> ZCode Academy</td>
+  <td><b>Paper:</b> KET/PET Mock (45 items)</td>
+</tr></table>
+
+<div class="scorebox">
+  <div class="big">${total} / 45</div>
+  <div>${pct}% &mdash; <b>${band}</b></div>
+</div>
+
+<h2>1. Section Performance Summary</h2>
+<table class="r"><tr><th>#</th><th>Section</th><th>Level</th><th>Score</th><th>%</th><th>Band</th></tr>
+${SECTIONS.map(s=>{const b=bySec[s.id]||{got:0,n:9};const p=Math.round(b.got/b.n*100);
+  const bb=p>=80?"Strong":p>=55?"Developing":"Needs work";return `<tr><td>${roman(s.id)}</td><td>${stripTags(s.title)}</td><td>${s.level}</td><td>${b.got}/${b.n}</td><td>${p}%</td><td>${bb}</td></tr>`;}).join("")}
+</table>
+
+<h2>2. Section-wise Item Audit (Strengths / Weaknesses / Improvement)</h2>
+${secAudit}
+
+<h2>3. Item-by-Item Results</h2>
+<table class="r"><tr>
+<th>#</th><th>Sec</th><th>Wk</th><th>Lvl</th><th>Bloom</th><th>KSA</th><th>5E</th><th>21C Skill</th><th>Mark</th><th>Item</th><th>Candidate's answer</th><th>Correct answer</th>
+</tr>${itemRows}</table>
+
+<h2>4. ${cov.replace("<h3>","").replace("</h3>",":")}</h2>
+${cov}
+
+<h2>5. Overall Recommendation</h2>
+<p>${overallRec(total,pct,bySec)}</p>
+
+<p style="margin-top:18px;font-size:10pt;color:#666;border-top:1px solid #aaa;padding-top:6px;">
+Report generated automatically by the Cambridge KET/PET Mock Examination (ZCode Academy).<br>
+Frameworks: Bloom's Taxonomy &bull; K-S-A &bull; 5E + PBL &bull; 21st-Century Skills. Assessment design aligned with Cambridge English A2 Key / B1 Preliminary.
+</p>
+</body></html>`;
+
+  const blob = new Blob(['\ufeff'+html], {type:'application/msword'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safe = candidate.replace(/[^a-z0-9]/gi,'_')||"Candidate";
+  a.href = url; a.download = `Grading_Report_${safe}.doc`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ---- report helpers ---- */
+function tally(arr){const o={};arr.forEach(x=>o[x]=(o[x]||0)+1);return o;}
+function fmtTally(o,kind){
+  return Object.keys(o).map(k=>{
+    const label = META_LABELS[kind]?META_LABELS[kind][k]:k;
+    return `${label} (${o[k]})`;
+  }).join(", ");
+}
+function dominantBloom(qs,ans){
+  const o={};qs.forEach(q=>{if(ans[q.id]===q.ans)o[q.bloom]=(o[q.bloom]||0)+1;});
+  let best="Remember",n=-1;for(const k in o){if(o[k]>n){n=o[k];best=k;}}
+  return best;
+}
+function itemDesignNotes(sec,qs){
+  const lvls={};qs.forEach(q=>lvls[q.lvl]=(lvls[q.lvl]||0)+1);
+  const blooms=tally(qs.map(q=>q.bloom));
+  const topBloom=Object.keys(blooms).sort((a,b)=>blooms[b]-blooms[a])[0];
+  const notes=[];
+  notes.push(`${qs.length} items span ${Object.keys(lvls).length} CEFR level(s) (${Object.keys(lvls).join(", ")}), giving ${Object.keys(lvls).length>1?"good progression":"a focused level band"}.`);
+  notes.push(`Predominant cognitive demand is <b>${topBloom}</b> (${blooms[topBloom]} items).`);
+  if(sec.id<=2) notes.push("Section sits at lower-order recall/comprehension &mdash; appropriate for foundation weeks; consider 1&ndash;2 more Apply items for balance.");
+  if(sec.id>=4) notes.push("Higher-order items (Analyze/Evaluate) present &mdash; good fit for PET reasoning; ensure distractors are plausible, not absurd.");
+  notes.push("All items four-option single-key; cognitive load reduced by shared, clearly-labelled stimuli.");
+  return notes.join(" ");
+}
+function overallRec(total,pct,bySec){
+  if(pct>=85) return `Outstanding result (${total}/45, ${pct}%). The candidate demonstrates B1-level mastery across knowledge, skills and reasoning, including higher-order Analyse/Evaluate items. Recommend progressing to authentic PET practice papers and extension tasks at B1+.`;
+  if(pct>=70) return `Solid pass (${total}/45, ${pct}%). The candidate is broadly B1-ready; prioritise the specific sections, Bloom levels and K-S-A domains flagged above before sitting the live PET paper.`;
+  if(pct>=55) return `Developing pass at A2+ (${total}/45, ${pct}%). Core Knowledge and Skills are in place; targeted work on the weaker weeks and on Apply/Analyze items will lift the candidate into the B1 band.`;
+  return `Foundation stage (${total}/45, ${pct}%). Concentrate on the KET (A2) core: high-frequency vocabulary, present/past tense accuracy and sign/message comprehension. Re-test after focused revision of the flagged weeks.`;
+}
+function stripTags(s){return s.replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ');}
+function escapeHtml(s){return (s||"").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+</script>
+</body>
+</html>
